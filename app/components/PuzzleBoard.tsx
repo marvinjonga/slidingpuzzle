@@ -1,0 +1,85 @@
+'use client'
+import { useState } from 'react';
+import {shuffleColours, checkSolved, initialColours} from '@/app/lib/puzzle';
+
+function Square({ colour , moveButton }: { colour: string , moveButton: ()=>void}) { //parent component
+    return (
+        <button className="square" onClick={moveButton} style={{backgroundColor: colour}}></button>
+    );
+}
+
+export default function Puzzle() {
+    const [colours, setColours] = useState(initialColours);
+
+    //on square click, only allow movement from orthogonally adjacent squares
+    function handleClick(i:number){
+        if(checkSolved(colours) || colours[i] == '#000'){
+            return;
+        }
+
+        const currentColour:string = colours[i];
+        const newColours = colours.slice();
+        const rows:number = 5;
+        const t0:number = performance.now();
+        if(colours[i+1] === '#000'){
+            newColours[i+1] = currentColour;
+        }else if(colours[i-1] === '#000'){
+            newColours[i-1] = currentColour;
+        }else if(colours[i+rows] === '#000'){
+            newColours[i+rows] = currentColour;
+        }else if(colours[i-rows] === '#000'){
+            newColours[i-rows] = currentColour;
+        }else{
+            return;
+        }
+        newColours[i] = '#000';
+        setColours(newColours); //repopulate puzzle grid with the new array after movement
+        console.log('tap speed ms:',(performance.now() - t0).toFixed(3));
+    }
+    let status:string = '';
+    const solved = checkSolved(colours);
+    if (solved) {
+        status = 'Solved!';
+    }
+
+    return (<div className='board'>
+            <button onClick={() => setColours(shuffleColours(colours))}>Start Puzzle</button>
+            <div className="status">{status}</div>
+            <div className="row">
+                <Square colour={colours[0]} moveButton={() => handleClick(0)} />
+                <Square colour={colours[1]} moveButton={() => handleClick(1)} />
+                <Square colour={colours[2]} moveButton={() => handleClick(2)} />
+                <Square colour={colours[3]} moveButton={() => handleClick(3)} />
+                <Square colour={colours[4]} moveButton={() => handleClick(4)} />
+            </div>
+            <div className="row">
+                <Square colour={colours[5]} moveButton={() => handleClick(5)} />
+                <Square colour={colours[6]} moveButton={() => handleClick(6)} />
+                <Square colour={colours[7]} moveButton={() => handleClick(7)} />
+                <Square colour={colours[8]} moveButton={() => handleClick(8)} />
+                <Square colour={colours[9]} moveButton={() => handleClick(9)} />
+            </div>
+            <div className="row">
+                <Square colour={colours[10]} moveButton={() => handleClick(10)} />
+                <Square colour={colours[11]} moveButton={() => handleClick(11)} />
+                <Square colour={colours[12]} moveButton={() => handleClick(12)} />
+                <Square colour={colours[13]} moveButton={() => handleClick(13)} />
+                <Square colour={colours[14]} moveButton={() => handleClick(14)} />
+            </div>
+            <div className="row">
+                <Square colour={colours[15]} moveButton={() => handleClick(15)} />
+                <Square colour={colours[16]} moveButton={() => handleClick(16)} />
+                <Square colour={colours[17]} moveButton={() => handleClick(17)} />
+                <Square colour={colours[18]} moveButton={() => handleClick(18)} />
+                <Square colour={colours[19]} moveButton={() => handleClick(19)} />
+            </div>
+            <div className="row">
+                <Square colour={colours[20]} moveButton={() => handleClick(20)} />
+                <Square colour={colours[21]} moveButton={() => handleClick(21)} />
+                <Square colour={colours[22]} moveButton={() => handleClick(22)} />
+                <Square colour={colours[23]} moveButton={() => handleClick(23)} />
+                <Square colour={colours[24]} moveButton={() => handleClick(24)} />
+            </div>
+        </div>
+    )
+}
