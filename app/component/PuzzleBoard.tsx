@@ -20,7 +20,6 @@ export default function Puzzle() {
         const currentColour:string = colours[i];
         const newColours = colours.slice();
         const rows:number = 5;
-        const t0:number = performance.now();
         if(colours[i+1] === '#000'){
             newColours[i+1] = currentColour;
         }else if(colours[i-1] === '#000'){
@@ -34,7 +33,6 @@ export default function Puzzle() {
         }
         newColours[i] = '#000';
         setColours(newColours); //repopulate puzzle grid with the new array after movement
-        console.log('tap speed ms:',(performance.now() - t0).toFixed(3));
     }
     let status:string = '';
     const solved = checkSolved(colours);
